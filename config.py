@@ -14,12 +14,19 @@ def is_enabled(value, default):
         return default
 
 
+def required(name):
+    value = os.environ.get(name)
+    if not value:
+        raise SystemExit(f"Missing required environment variable: {name}. See .env.example")
+    return value
+
+
 # Mandatory variables for the bot to start
 # API ID from https://my.telegram.org/auth
-API_ID = int(os.environ.get("API_ID","REMOVED"))
+API_ID = int(required("API_ID"))
 # API Hash from https://my.telegram.org/auth
-API_HASH = os.environ.get("API_HASH","REMOVED")
-BOT_TOKEN = os.environ.get("BOT_TOKEN","REMOVED")  # Bot token from @BotFather
+API_HASH = required("API_HASH")
+BOT_TOKEN = required("BOT_TOKEN")  # Bot token from @BotFather
 ADMINS = (
     [int(i.strip()) for i in os.environ.get("ADMINS").split(",")]
     if os.environ.get("ADMINS")
@@ -27,10 +34,8 @@ ADMINS = (
 )
 
 DATABASE_NAME = os.environ.get("DATABASE_NAME", "linkshortify")
-DATABASE_URL = os.environ.get(
-    "DATABASE_URL", "REMOVED"
-)  # mongodb uri from https://www.mongodb.com/
-OWNER_ID = int(os.environ.get("OWNER_ID", "5736579519"))  # id of the owner
+DATABASE_URL = required("DATABASE_URL")  # mongodb uri from https://www.mongodb.com/
+OWNER_ID = int(required("OWNER_ID"))  # id of the owner
 ADMINS.append(OWNER_ID) if OWNER_ID not in ADMINS else []
  
 #  Optionnal variables
