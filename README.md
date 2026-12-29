@@ -1,136 +1,30 @@
 # URL Shortener Telegram Bot
 
-A powerful Telegram bot that instantly shortens URLs, tracks clicks, and manages links directly from Telegram.
+A Telegram bot that shortens the links in your messages with a shortener that runs on AdLinkFly, and posts them to your channels. Python, Pyrogram and MongoDB.
 
-## Features
+**Based on [URL-Shortener-V2](https://github.com/kevinnadar22/URL-Shortener-V2) by [Kevin Nadar](https://github.com/kevinnadar22)**, which is licensed under the GNU AGPL v3. This copy has the settings of moneycase, and reads all credentials from the environment. Please give your star to the original.
 
-✅ Instant URL Shortening
+## Start
 
-✅ Custom Short Links
-
-✅ Click Analytics & Tracking
-
-✅ User-Friendly Telegram Commands
-
-✅ Fast & Reliable Link Generation
-
-✅ Multiple URL Shortener API Support
-
-✅ User Management & Admin Controls
-
-✅ MongoDB Database Integration
-
-✅ URL Validation & Security Checks
-
-✅ Easy Deployment on VPS, Railway, Render, Koyeb, and Heroku
-
----
-
-## Usage
-
-### How to Use
-
-1. Start the bot using `/start`
-2. Send any valid URL
-3. Receive a shortened URL instantly
-4. Track clicks and manage your links
-
----
-
-## Commands
-
-### User Commands
-
-* `/start` — Start the bot
-* `/help` — Show help menu
-* `/shorten` — Shorten a URL
-* `/stats` — View link statistics
-* `/mylinks` — View your shortened links
-* `/about` — About the bot
-
-### Admin Commands
-
-* `/users` — View total users
-* `/broadcast` — Send message to all users
-* `/ban` — Ban a user
-* `/unban` — Unban a user
-* `/logs` — View bot logs
-* `/restart` — Restart the bot
-
----
-
-## Required Environment Variables
-
-| Variable      | Description            |
-| ------------- | ---------------------- |
-| API_ID        | Telegram API ID        |
-| API_HASH      | Telegram API Hash      |
-| BOT_TOKEN     | Telegram Bot Token     |
-| OWNER_ID      | Bot Owner Telegram ID  |
-| DATABASE_URL  | MongoDB Connection URI |
-| DATABASE_NAME | MongoDB Database Name  |
-
----
-
-## Tech Stack
-
-### Backend
-
-* Python 3.10+
-* Pyrogram
-* MongoDB
-
-### Database
-
-* MongoDB Atlas
-
-### Deployment
-
-* VPS
-* Railway
-* Render
-* Koyeb
-* Heroku
-
----
-
-## Deployment
-
-Clone the repository:
+You need Python 3.10 or newer, a MongoDB database, and an API ID and hash from <https://my.telegram.org>.
 
 ```bash
 git clone https://github.com/karthikrshet/url-shortener-telegram-bot.git
 cd url-shortener-telegram-bot
-```
-
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
+cp .env.example .env      # and fill it in
+python main.py
 ```
 
-Start the bot:
+`config.py` lists every setting. More ways to run it are in [guides](guides).
 
-```bash
-python bot.py
-```
+## Commands
 
----
+| | |
+| --- | --- |
+| Everybody | `/start` `/help` `/about` `/method` `/api` `/base_site` `/header` `/footer` `/username` `/banner_image` `/include_domain` `/exclude_domain` `/settings` `/account` `/status` |
+| Administrators | `/stats` `/logs` `/ban` `/unban` `/info` `/restart` |
 
 ## License
 
-This project is licensed under the MIT License.
-
----
-
-## Author
-
-**Karthik Rajesh Shet**
-
-Founder & CEO, CodeMyFYP
-
-GitHub: https://github.com/karthikrshet
-
----
-
-⭐ If you found this project useful, please give it a star on GitHub.
+[GNU AGPL v3.0](LICENSE), like the original. If you run a changed version as a service, you have to offer its source code to the people who use it.
